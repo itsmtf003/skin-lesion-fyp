@@ -1,0 +1,55 @@
+{
+  "classification_cohort_total": 23344,
+  "class_counts": {
+    "nevus": 12875,
+    "melanoma": 4522,
+    "benign_keratosis": 2624,
+    "basal_cell_carcinoma": 3323
+  },
+  "joined_subset_size": 10259,
+  "mask_source_counts": {
+    "isic2018_task1_expert": 772,
+    "ima_plus_plus_consensus": 56,
+    "none": 13085,
+    "ham10000_tschandl_semi_auto": 9431
+  },
+  "mask_coverage_by_class": {
+    "basal_cell_carcinoma": {
+      "ham10000_tschandl_semi_auto": 514
+    },
+    "benign_keratosis": {
+      "ima_plus_plus_consensus": 2,
+      "ham10000_tschandl_semi_auto": 1099
+    },
+    "melanoma": {
+      "ima_plus_plus_consensus": 14,
+      "isic2018_task1_expert": 164,
+      "ham10000_tschandl_semi_auto": 1113
+    },
+    "nevus": {
+      "isic2018_task1_expert": 608,
+      "ima_plus_plus_consensus": 40,
+      "ham10000_tschandl_semi_auto": 6705
+    }
+  },
+  "rows_without_lesion_id": 2084,
+  "duplicate_file_groups": 15,
+  "duplicate_file_rows": 97,
+  "duplicate_groups_joining_more_than_one_lesion": 3,
+  "duplicate_groups_with_conflicting_labels": 1,
+  "mask_priority": [
+    "isic2018_task1_expert",
+    "ima_plus_plus_consensus",
+    "ham10000_tschandl_semi_auto"
+  ],
+  "ima_consensus_kinds": {
+    "single": 12573,
+    "mv": 2394
+  },
+  "sources": {
+    "images": "ISIC 2019 training, https://challenge.isic-archive.com/data/#2019, CC BY-NC 4.0",
+    "isic2018_task1_expert": "ISIC 2018 Task 1 training ground truth, expert masks",
+    "ham10000_tschandl_semi_auto": "Tschandl HAM10000 segmentations (Harvard Dataverse doi:10.7910/DVN/DBW86T), semi-automatic, NOT expert-drawn",
+    "ima_plus_plus_consensus": "IMA++ (Zenodo doi:10.5281/zenodo.14201693), majority-vote consensus preferred, then STAPLE, then single annotation"
+  }
+}

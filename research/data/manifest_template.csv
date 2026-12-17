@@ -1,0 +1,5 @@
+image_id,image_path,class_label,mask_path,mask_source,patient_id,lesion_id,source_release,image_hash,group_id,split
+ISIC_0000000,raw/images/ISIC_0000000.jpg,melanoma,raw/masks/ISIC_0000000_segmentation.png,isic2018_task1_expert,PAT_EXAMPLE_001,LES_EXAMPLE_001,ISIC 2019 training,,PAT_EXAMPLE_001,
+ISIC_0000001,raw/images/ISIC_0000001.jpg,nevus,raw/masks/ISIC_0000001_segmentation.png,ham10000_tschandl_semi_auto,PAT_EXAMPLE_002,LES_EXAMPLE_002,ISIC 2019 training,,PAT_EXAMPLE_002,
+ISIC_0000002,raw/images/ISIC_0000002.jpg,basal_cell_carcinoma,,,,LES_EXAMPLE_003,ISIC 2019 training,,LES_EXAMPLE_003,
+ISIC_0000003,raw/images/ISIC_0000003.jpg,benign_keratosis,raw/masks/ISIC_0000003_segmentation.png,ima_plus_plus_consensus,PAT_EXAMPLE_004,LES_EXAMPLE_004,ISIC 2019 training,,PAT_EXAMPLE_004,

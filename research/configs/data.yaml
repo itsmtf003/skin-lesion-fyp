@@ -1,0 +1,65 @@
+# Data config: ISIC 2019 (classification) + joined masks (explainability)
+# Change the dataset only with supervisor sign-off. See DECISIONS.md D1 and D2.
+# Status: RECOMMENDED, pending teacher sign-off (2026-11-06). ISIC 2017 is superseded.
+dataset: ISIC2019
+source_url: "https://challenge.isic-archive.com/data/#2019"
+source_release: "ISIC 2019 training"
+licence: "CC BY-NC 4.0"
+classes:
+  - melanoma
+  - nevus
+  - basal_cell_carcinoma
+  - benign_keratosis
+num_classes: 4
+# Four-class subset of the ISIC 2019 training set (25,331 images, 8 classes).
+# Counts from the ISIC 2019 challenge paper and the research report.
+class_counts:
+  melanoma: 4522
+  nevus: 12875
+  basal_cell_carcinoma: 3323
+  benign_keratosis: 2624
+four_class_subset_total: 23344
+total_train_images_all_classes: 25331
+image_size: 224
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  group_aware: true
+  group_by: lesion_id
+  group_columns:
+    - lesion_id
+    - patient_id
+    - group_id
+  seed: 42
+# Two cohorts. State this everywhere it matters.
+# (1) Classification cohort: the ISIC 2019 4-class subset above (23,344 images).
+# (2) Explainability cohort: the intersection of (1) with masks joined on ISIC id.
+# The joined subset size is UNKNOWN until the ID join is computed. Never invent it.
+cohorts:
+  classification: "ISIC 2019 4-class subset (MEL, NV, BCC, BKL)"
+  explainability: "Intersection of the classification cohort with joined masks (see mask_sources)"
+mask_sources:
+  - name: isic2018_task1_expert
+    masks: 2594
+    provenance: "Expert-drawn masks from ISIC 2018 Task 1"
+  - name: ham10000_tschandl_semi_auto
+    masks: 10015
+    provenance: "Semi-automatic: neural-network generated, dermatologist-corrected. NOT expert-drawn."
+  - name: ima_plus_plus_consensus
+    masks: 14967
+    provenance: "Multi-annotator consensus (majority vote / STAPLE), Abhishek et al. 2025"
+# Leakage lesson from ISIC 2018: 10,015 images are only 7,470 unique lesions.
+# Image-level splits leak and inflate accuracy by 1-3 pp. Splits MUST group by lesion_id.
+manifest_columns:
+  - image_id
+  - image_path
+  - class_label
+  - mask_path
+  - mask_source
+  - patient_id
+  - lesion_id
+  - source_release
+  - image_hash
+  - group_id
+  - split

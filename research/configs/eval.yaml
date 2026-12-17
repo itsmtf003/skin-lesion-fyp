@@ -1,0 +1,29 @@
+# Evaluation config. Test set is used once, after training is locked.
+split: test
+num_classes: 4
+classes: [melanoma, nevus, basal_cell_carcinoma, benign_keratosis]
+primary_metric: macro_f1
+metrics:
+  - accuracy
+  - macro_precision
+  - macro_recall
+  - macro_f1
+  - per_class_precision
+  - per_class_recall
+  - confusion_matrix
+  - roc_auc_ovr
+  - class_support
+report_mean_std_across_seeds: true
+seeds: [42, 123, 2026]
+# Multi-XAI IoU is Milestone 3, not Milestone 2. See explainability/README.md.
+# This eval config covers classification only. The IoU block below records
+# the fixed Milestone 3 policy so it cannot drift: 3 methods, same cohort,
+# same thresholds, and the centred-disc baseline reported next to every IoU.
+multi_xai_iou:
+  enabled: false
+  milestone: 3
+  methods: [gradcam, gradcam_plus, eigencam]
+  threshold: 0.5
+  sensitivity_thresholds: [0.3, 0.7]
+  disc_baseline: true
+  disc_baseline_note: "A fixed disc centred on the image, covering the same area as the reference mask. Report it next to every CAM IoU. In J Clin Med 2026 it was 0.4745, above Grad-CAM 0.2531 and Grad-CAM++ 0.3512."

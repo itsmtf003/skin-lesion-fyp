@@ -1,0 +1,4 @@
+model,accuracy_mean_percent,accuracy_sd_percent,macro_f1_mean,macro_f1_sd,macro_roc_auc_mean,macro_roc_auc_sd,gradcam_iou_mean,gradcam_iou_sd,gradcam_plus_iou_mean,gradcam_plus_iou_sd,eigencam_iou_mean,eigencam_iou_sd,centred_disc_iou,parameters_millions,gflops,checkpoint_mb,peak_gpu_memory_mb,latency_ms
+EfficientNet-B0,76.46,0.26,0.7253,0.0035,0.9307,0.0021,0.3575,0.0835,0.1046,0.0158,0.3846,0.0086,0.6581,4.01,0.769,15.57,102.98,8.29
+ViT-Small,77.98,2.84,0.7427,0.0160,0.9344,0.0010,0.4465,0.1431,0.3534,0.1201,0.6552,0.0290,0.6581,21.67,8.482,82.70,377.41,5.63
+Hybrid EfficientNet-B0 + ViT-Small,75.18,2.66,0.7194,0.0285,0.9228,0.0085,0.3985,0.0082,0.4044,0.0142,0.4744,0.0132,0.6581,27.24,3.029,104.24,467.05,14.46
