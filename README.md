@@ -17,6 +17,10 @@ The exact Kaggle training notebook used for the reported runs is `research/noteb
 
 Summary values are in `results/results_summary.csv`. The frozen split is in `results/split_manifest.csv`. Dataset images and masks are not redistributed here; obtain them from the ISIC Archive and the mask sources cited in the paper.
 
+## Figures
+
+Paper figures are in `figures/`: sample lesions and masks, study architecture, classification comparison, IoU comparison, and ViT-Small seed 42 Grad-CAM, Grad-CAM++, and EigenCAM heatmaps. The heatmap figure is included as PNG and 300 dpi TIFF.
+
 ## Install
 
 ```bash
